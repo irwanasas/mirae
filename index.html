@@ -56,7 +56,7 @@ body::before{
 .progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:var(--z-progress);pointer-events:none}
 .progress i{display:block;height:100%;background:var(--rose);transform:scaleX(0);transform-origin:left}
 
-.intro{min-height:100dvh;display:grid;place-items:center;padding-block:4rem 5.5rem}
+.intro{min-height:100vh;min-height:100lvh;display:grid;place-items:center;padding-block:4rem 5.5rem}
 .env{
   position:relative;display:block;width:min(86vw,27rem);aspect-ratio:3/2;
   perspective:1400px;text-decoration:none;color:inherit;border-radius:6px;
@@ -64,6 +64,7 @@ body::before{
   animation:float 7s ease-in-out infinite;
 }
 .env>*{position:absolute;inset:0;display:block}
+.env-back{z-index:0}.env-paper{z-index:1}.env-front{z-index:2}
 .env-back{background:linear-gradient(180deg,#E6C7C1,#EBD0CA);border-radius:6px}
 .env-paper{
   inset:7% 7% auto;height:78%;background:var(--paper);border-radius:3px;
@@ -77,11 +78,11 @@ body::before{
 .env-flap{
   background:linear-gradient(180deg,#F8E8E2,#F1D8D2);
   clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:50% 0;
-  transition:transform .95s var(--ease),z-index 0s .45s;z-index:2;
+  transition:transform .95s var(--ease),z-index 0s .45s;z-index:3;
 }
 .env .seal{
   inset:auto;left:50%;top:56%;width:clamp(3.4rem,13vw,4.4rem);height:auto;aspect-ratio:1;
-  transform:translate(-50%,-50%);z-index:var(--z-seal);
+  transform:translate(-50%,-50%);z-index:4;
   transition:opacity .35s var(--ease),transform .5s var(--ease);
 }
 .env:hover .seal{transform:translate(-50%,-50%) scale(1.06)}
@@ -231,10 +232,10 @@ document.documentElement.classList.add('js');
   }
   env.addEventListener('click',function(ev){
     ev.preventDefault();
-    var go=function(){document.getElementById('letter').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
+    var go=function(){var t=document.querySelector('.sheet').getBoundingClientRect().top+window.pageYOffset-12;window.scrollTo({top:t,behavior:reduce?'auto':'smooth'})};
     if(reduce){env.classList.add('open');go();return}
     env.classList.add('open');
-    setTimeout(go,900);
+    setTimeout(go,1100);
   });
   var ticking=false;
   function update(){
